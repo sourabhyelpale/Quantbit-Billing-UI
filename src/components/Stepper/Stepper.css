@@ -1,0 +1,30 @@
+.stepper {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+
+  margin-bottom: 50px;
+}
+
+.step {
+  text-align: center;
+}
+
+.circle {
+  width: 45px;
+  height: 45px;
+
+  border-radius: 50%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 2px solid var(--blue);
+
+  margin: auto auto 10px;
+}
+
+.step.active .circle {
+  background: var(--blue);
+}

@@ -1,0 +1,172 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+
+  background: rgba(5,8,20,.85);
+
+  backdrop-filter: blur(20px);
+
+  border-bottom:
+  1px solid rgba(255,255,255,.05);
+}
+
+.navbar-content {
+  height: 80px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+}
+
+.logo-icon {
+  width: 42px;
+  height: 42px;
+
+  border-radius: 10px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(
+    135deg,
+    var(--blue),
+    var(--cyan)
+  );
+}
+
+.nav-menu {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+
+.nav-menu a {
+  color: var(--mist);
+}
+
+.nav-dropdown {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  cursor: pointer;
+  align-items: center;
+  color: var(--mist);
+}
+
+.nav-btn {
+  background: linear-gradient(
+    135deg,
+    var(--blue),
+    var(--cyan)
+  );
+
+  color: white !important;
+
+  padding: 12px 20px;
+
+  border-radius: 10px;
+}
+
+.mobile-toggle {
+  display: none;
+
+  background: transparent;
+
+  color: white;
+
+  border: none;
+
+  font-size: 1.4rem;
+}
+
+.mega-menu {
+  position: absolute;
+
+  top: 60px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: 700px;
+
+  background: var(--ink-2);
+
+  border-radius: 20px;
+
+  padding: 30px;
+
+  display: grid;
+
+  grid-template-columns:
+  repeat(3,1fr);
+
+  gap: 30px;
+
+  border:
+  1px solid rgba(255,255,255,.08);
+}
+
+.mega-column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mega-column h4 {
+  margin-bottom: 15px;
+}
+
+.mega-column a {
+  color: var(--mist);
+}
+
+@media(max-width:900px){
+
+  .mobile-toggle{
+    display:block;
+  }
+
+  .nav-menu{
+    position: fixed;
+
+    top:80px;
+    right:-100%;
+
+    width:300px;
+    height:100vh;
+
+    background:var(--ink);
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+    padding:40px 20px;
+
+    transition:.3s;
+  }
+
+  .nav-menu.active{
+    right:0;
+  }
+
+  .mega-menu{
+    position: static;
+    width:100%;
+    transform:none;
+
+    grid-template-columns:1fr;
+  }
+}
